@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Monitoring & Analytics System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.47 12.5L3 11.16v2.68c0 .85.52 1.63 1.3 1.95L8 17.5v-2.3l-2.53-2.7zM12 18.5c-.3 0-.6-.05-.9-.15L6 16.2v2.3l4.5 1.83c.32.13.68.2 1 .2.32 0 .68-.07 1-.2l4.5-1.83v-2.3l-5.1 2.15c-.3.1-.6.15-.9.15zm6.53-6L16 11.16v2.68c0 .85.52 1.63 1.3 1.95L21 17.5v-2.3l-2.47-2.7z"/>
+                    </svg>
+                </div>
+                <div class="brand-name">Attendance Sys</div>
+            </div>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="#" class="nav-item active" data-target="panel-dashboard">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-target="panel-students">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        <span>Students List</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-target="panel-attendance">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                        <span>Mark Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-target="panel-reports">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                        </svg>
+                        <span>Reports & Charts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-target="panel-run-locally">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                        </svg>
+                        <span>Run Locally (Java)</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <p>System Version 1.0.0</p>
+                <p style="margin-top: 0.25rem; font-size: 0.7rem; opacity: 0.6;">Deployed via Vercel</p>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="main-content">
+            
+            <!-- Header section -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="app-title-display">Attendance Monitor</h1>
+                    <p>Sleek Desktop Simulation & Deployed Application Landing</p>
+                </div>
+                <div class="user-badge">
+                    <div class="avatar">A</div>
+                    <div>
+                        <div style="font-size: 0.85rem; font-weight: 600;">Administrator</div>
+                        <div class="user-role">System Admin</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. DASHBOARD PANEL -->
+            <section id="panel-dashboard" class="panel active">
+                <!-- Stats Overview Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>TOTAL STUDENTS</span>
+                            <div class="stat-icon students">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-students">10</div>
+                        <div class="stat-trend trend-up">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+                            <span>100% Registered</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>ACTIVE FACULTY</span>
+                            <div class="stat-icon faculty">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-faculty">12</div>
+                        <div class="stat-trend trend-up">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+                            <span>Active Directory</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>DEPARTMENTS</span>
+                            <div class="stat-icon departments">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm10 12h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm4 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-depts">3</div>
+                        <div class="stat-trend">
+                            <span>CSE, IT, ECE</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>TODAY'S ATTENDANCE</span>
+                            <div class="stat-icon attendance">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-attendance-rate">80%</div>
+                        <div class="stat-trend trend-up">
+                            <span>Live tracker update</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Landing & Welcome Details -->
+                <div class="card-section">
+                    <h2 class="card-title">Welcome to the Student Attendance Management Web Simulator</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                        This web simulator is a replica built to demonstrate the features of the <strong>Java Swing-based Attendance Management & Analytics Desktop Application</strong>.
+                        Because Java Swing operates as a desktop window wrapper, it runs locally on your PC. 
+                        This Vercel page hosts the web dashboard to allow quick evaluation of features, statistics viewing, reports exporting, and instructions on compiling the actual Swing application.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#" class="btn btn-primary" onclick="document.querySelector('[data-target=\'panel-run-locally\']').click();">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></svg>
+                            Get Local Run Setup (Java)
+                        </a>
+                        <a href="#" class="btn btn-secondary" onclick="document.querySelector('[data-target=\'panel-attendance\']').click();">
+                            Try Live Simulator
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Database Design & Capabilities -->
+                <div class="analytics-grid">
+                    <div class="card-section">
+                        <h3 class="card-title">🛠️ Database & Infrastructure</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                            The full desktop app utilizes a local/remote **MySQL 8.0** server with automated schema initialization. It manages critical relationship entities:
+                        </p>
+                        <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.4rem;">
+                            <li><strong>departments</strong>: Maps academic groups like CSE, IT, ECE, EEE.</li>
+                            <li><strong>faculty</strong>: Teacher accounts with credentials mapped to subject catalog assignments.</li>
+                            <li><strong>students</strong>: Full directories mapped by department and current semesters (1-8).</li>
+                            <li><strong>attendance</strong>: Normalised transaction logs registering attendance status, date, and periods.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h3 class="card-title">📈 Beautiful Report Compilations</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                            The reporting module automates the calculations of eligible students. 
+                            If a student's total attendance rate falls below **75%**, the report highlights the record as a **SHORTAGE** status.
+                        </p>
+                        <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.4rem;">
+                            <li><strong>PDF Exporter</strong>: Compiles printable grids with student logs using OpenPDF libraries.</li>
+                            <li><strong>Excel Exporter</strong>: Generates native workbooks (.xlsx) with Apache POI formatting.</li>
+                            <li><strong>Analytics Engine</strong>: Renders graphs plotting real-time attendance trends.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STUDENTS LIST PANEL -->
+            <section id="panel-students" class="panel">
+                <div class="card-section">
+                    <div class="card-title">
+                        <span>Students Directory</span>
+                        <button class="btn btn-primary" id="btn-open-add-student">+ Add Student</button>
+                    </div>
+                    
+                    <!-- Filters row -->
+                    <div class="filters-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label for="student-search">Search Students</label>
+                            <input type="text" id="student-search" placeholder="Search by name, roll no..." oninput="renderStudentsList()">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-dept-filter">Department</label>
+                            <select id="student-dept-filter" onchange="renderStudentsList()">
+                                <option value="ALL">All Departments</option>
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table container -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Department</th>
+                                    <th>Class Location</th>
+                                    <th>Email ID</th>
+                                    <th>Phone Number</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Rendered dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ATTENDANCE PANEL -->
+            <section id="panel-attendance" class="panel">
+                <div class="card-section">
+                    <div class="card-title">Mark Daily Student Attendance</div>
+                    
+                    <!-- Selectors -->
+                    <div class="filters-row">
+                        <div class="form-group">
+                            <label for="roster-dept">Department</label>
+                            <select id="roster-dept">
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roster-year">Year</label>
+                            <select id="roster-year">
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd" selected>3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roster-section">Section</label>
+                            <select id="roster-section">
+                                <option value="A" selected>A</option>
+                                <option value="B">B</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roster-subject">Subject</label>
+                            <select id="roster-subject">
+                                <option value="Java Programming">Java Programming</option>
+                                <option value="Database Systems">Database Systems</option>
+                                <option value="Computer Networks">Computer Networks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roster-period">Period</label>
+                            <select id="roster-period">
+                                <option value="1">Period 1 (09:00 - 10:00)</option>
+                                <option value="2">Period 2 (10:00 - 11:00)</option>
+                                <option value="3">Period 3 (11:15 - 12:15)</option>
+                                <option value="4">Period 4 (01:15 - 02:15)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Table -->
+                    <div class="table-container" style="margin-bottom: 1.5rem;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Attendance Status Toggle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roster-table-body">
+                                <!-- Rendered dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end;">
+                        <button class="btn btn-primary" onclick="saveAttendance()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Save Attendance Record
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. REPORTS & CHARTS PANEL -->
+            <section id="panel-reports" class="panel">
+                <div class="analytics-grid" style="margin-bottom: 1.5rem;">
+                    <!-- Chart card -->
+                    <div class="card-section" style="margin-bottom: 0;">
+                        <h3 class="card-title">Real-Time Daily Attendance Chart</h3>
+                        <div class="chart-placeholder" id="analytics-chart">
+                            <!-- Rendered dynamically by app.js -->
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+                            Visual representation of active student attendance status per department.
+                        </p>
+                    </div>
+
+                    <!-- Actions card -->
+                    <div class="card-section" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+                        <h3 class="card-title">Compile Roster Reports</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Compile current attendance statistics and generate outputs. These simulators perform actions identical to the library builders embedded in our JVM core.
+                        </p>
+                        <button class="btn btn-primary" onclick="exportPDF()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            Export PDF Report (OpenPDF)
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportExcel()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            Export Excel Ledger (Apache POI)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3 class="card-title">Roster Calculations & Shortage Identifiers</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Class Section</th>
+                                    <th>Aggregate Attendance</th>
+                                    <th>Status Eligibility</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body">
+                                <!-- Rendered dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. RUN LOCALLY PANEL -->
+            <section id="panel-run-locally" class="panel">
+                <div class="local-run-container">
+                    <div class="card-section">
+                        <h2 class="card-title">🚀 How to Run the Java Swing Application Locally</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Since this is a robust Java Swing desktop app backed by a MySQL database, it is designed to run locally on your system. Follow these quick steps to launch the app:
+                        </p>
+
+                        <div class="steps-list">
+                            
+                            <div class="step-card">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h3>Prerequisites</h3>
+                                    <p>Make sure you have these environment setups installed on your computer:</p>
+                                    <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.3rem;">
+                                        <li><strong>Java JDK 21+</strong> (Verify using: <code>java -version</code>)</li>
+                                        <li><strong>Apache Maven 3.8+</strong> (Verify using: <code>mvn -version</code>)</li>
+                                        <li><strong>MySQL Server 8.x</strong> running locally on port <code>3306</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h3>Configure Database Details</h3>
+                                    <p>Open <code>src/main/resources/database.properties</code> and edit your MySQL credentials:</p>
+                                    <div class="code-block-wrapper">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code>db.url=jdbc:mysql://localhost:3306/attendance_system
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
+db.driver=com.mysql.cj.jdbc.Driver</code></pre>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: var(--warning-color); margin-top: 0.25rem;">
+                                        💡 Note: The application will automatically create the <code>attendance_system</code> database and all structural tables during the first run.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h3>Compile and Package</h3>
+                                    <p>Use Maven in your terminal to clear old builds and compile the files:</p>
+                                    <div class="code-block-wrapper">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code>mvn clean compile</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h3>Run the Application</h3>
+                                    <p>Launch the desktop Java Swing UI context window:</p>
+                                    <div class="code-block-wrapper">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code>mvn exec:java</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-card">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h3>Default Login Credentials</h3>
+                                    <p>Use these credentials to authenticate your login when the panel opens:</p>
+                                    <table style="max-width: 400px; margin-top: 0.5rem;">
+                                        <thead>
+                                            <tr>
+                                                <th>Username</th>
+                                                <th>Password</th>
+                                                <th>Role</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>admin</code></td>
+                                                <td><code>admin123</code></td>
+                                                <td><span class="badge badge-success">Admin</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>faculty</code></td>
+                                                <td><code>password123</code></td>
+                                                <td><span class="badge badge-success" style="background-color: rgba(59, 130, 246, 0.15); color: var(--secondary-color);">Faculty</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Add Student Modal Dialog overlay -->
+    <div class="modal-overlay" id="add-student-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Student Record</h2>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
+            </div>
+            <form id="add-student-form">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="add-roll">Roll Number / Unique ID</label>
+                    <input type="text" id="add-roll" required placeholder="e.g. CSE006">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="add-name">Full Student Name</label>
+                    <input type="text" id="add-name" required placeholder="e.g. Rahul Prasad">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="add-email">Email Address</label>
+                    <input type="email" id="add-email" required placeholder="e.g. rahul.p@university.edu">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="add-phone">Phone Number (10 digits)</label>
+                    <input type="tel" id="add-phone" required pattern="[0-9]{10}" placeholder="e.g. 9876543220">
+                </div>
+                
+                <div class="filters-row" style="margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label for="add-dept">Department</label>
+                        <select id="add-dept">
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-year">Year</label>
+                        <select id="add-year">
+                            <option value="1st">1st</option>
+                            <option value="2nd">2nd</option>
+                            <option value="3rd" selected>3rd</option>
+                            <option value="4th">4th</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-section">Section</label>
+                        <select id="add-section">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="btn btn-secondary" style="background-color: transparent; border: 1px solid var(--border-color);" onclick="document.getElementById('add-student-modal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
